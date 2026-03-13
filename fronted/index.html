@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Admin Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#" onclick="showHome()">🚀 MARKET ADMIN</a>
+        <div id="authorizedHeader" class="d-none d-flex align-items-center">
+            <span class="nav-link-custom" onclick="showHome()" title="Bosh sahifa"><i class="fa fa-home"></i></span>
+            <span id="adminBtn" class="nav-link-custom text-warning d-none" onclick="showAdminPanel()" title="Admin Panel"><i class="fa fa-user-shield"></i></span>
+            <span class="nav-link-custom text-danger" onclick="handleLogout()" title="Chiqish"><i class="fa fa-sign-out-alt"></i></span>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+
+    <div id="authCard" class="row justify-content-center d-none">
+        <div class="col-md-5">
+            <div class="card p-4 shadow-lg border-0">
+
+                <div id="loginForm">
+                    <h3 class="text-center fw-bold mb-4">Kirish</h3>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Telefon</label>
+                        <input type="text" id="loginPhone" class="form-control" placeholder="998901234567">
+                    </div>
+                    <div class="mb-4">
+                        <label class="small fw-bold">Parol</label>
+                        <div class="input-group">
+                            <input type="password" id="loginPass" class="form-control" placeholder="****">
+                            <span class="input-group-text" onclick="togglePassword('loginPass')">
+                                <i class="fa fa-eye" id="loginPassIcon"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 fw-bold py-2" onclick="handleLogin()">Kirish</button>
+                    <p class="text-center mt-3 small">Profilingiz yo'qmi? <a href="#" onclick="toggleAuth(true)">Ro'yxatdan o'ting</a></p>
+                </div>
+
+                <div id="registerForm" class="d-none">
+                    <h3 class="text-center fw-bold mb-4">Ro'yxatdan o'tish</h3>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Ism familiya</label>
+                        <input type="text" id="regName" class="form-control" placeholder="Ali Valiyev">
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Email</label> <input type="email" id="regEmail" class="form-control" placeholder="ali@gmail.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Telefon</label>
+                        <input type="text" id="regPhone" class="form-control" placeholder="998901234567">
+                    </div>
+                    <div class="mb-4">
+                        <label class="small fw-bold">Parol</label>
+                        <div class="input-group">
+                            <input type="password" id="regPass" class="form-control" placeholder="****">
+                            <span class="input-group-text" onclick="togglePassword('regPass')">
+                                <i class="fa fa-eye" id="regPassIcon"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success w-100 fw-bold py-2" onclick="handleRegister()">Ro'yxatdan o'tish</button>
+                    <p class="text-center mt-3 small">Profilingiz bormi? <a href="#" onclick="toggleAuth(false)">Kirish</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="userSection" class="d-none text-center">
+        <h2 class="mb-5 fs-1 fw-bold text-white">Mahsulotlar Katalogi</h2>
+        <div id="productGrid" class="row g-4 text-start"></div>
+    </div>
+
+    <div id="adminSection" class="d-none">
+        <h2 class="mb-4 text-white fw-bold">Admin Dashboard</h2>
+
+        <div id="adminStatsContainer"></div>
+
+        <div class="card p-4 mb-5 border-0 shadow">
+            <h5 class="fw-bold text-primary mb-4"><i class="fa fa-edit me-2"></i>Mahsulot Tahrirlash / Qo'shish</h5>
+            <div class="row g-3">
+                <div class="col-md-4"><label class="small fw-bold text-muted">Nomi</label><input type="text" id="prodName" class="form-control"></div>
+                <div class="col-md-2"><label class="small fw-bold text-muted">Narxi</label><input type="number" id="prodPrice" class="form-control"></div>
+                <div class="col-md-2"><label class="small fw-bold text-muted">Soni</label><input type="number" id="prodStock" class="form-control"></div>
+                <div class="col-md-4"><label class="small fw-bold text-muted">Kategoriya</label><input type="text" id="prodCategory" class="form-control"></div>
+                <div class="col-md-6"><label class="small fw-bold text-muted">Tavsif (Majburiy)</label><input type="text" id="prodDesc" class="form-control"></div>
+                <div class="col-md-6"><label class="small fw-bold text-muted">Rasm URL</label><input type="text" id="prodImage" class="form-control"></div>
+                <div class="col-12 text-end mt-4">
+                    <button id="cancelBtn" class="btn btn-outline-secondary me-2 d-none" onclick="resetProductForm()">Bekor qilish</button>
+                    <button id="saveBtn" class="btn btn-primary px-5 fw-bold shadow-sm" onclick="saveProduct()">Saqlash</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card overflow-hidden border-0 shadow">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Rasm</th>
+                        <th>Nomi</th>
+                        <th>Narxi</th>
+                        <th>Zaxira</th>
+                        <th class="text-center">Amallar</th>
+                    </tr>
+                    </thead>
+                    <tbody id="adminProductTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="app.js"></script>
+</body>
+</html>

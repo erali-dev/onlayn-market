@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market_prod
+    username: market
+    password: root123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false

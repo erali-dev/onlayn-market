@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: Market-App
+
+  datasource:
+    # URL ni diqqat bilan tekshiring (Baza nomi: market_dev bo'lishi shart)
+    url: jdbc:postgresql://localhost:5432/market
+    username: postgres
+    password: root123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        # Dialectni qo'lda beramiz, shunda xato chiqmaydi
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379

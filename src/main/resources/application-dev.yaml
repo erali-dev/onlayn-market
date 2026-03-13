@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market_dev
+    username: postgres
+    password: root123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # 'create' har safar bazani o'chirib yuboradi, 'update' qiling
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379

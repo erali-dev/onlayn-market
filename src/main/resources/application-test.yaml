@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:postgresql://localhost:5432/market_test
+    username: postgres
+    password: root123
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
